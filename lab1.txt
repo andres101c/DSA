@@ -1,0 +1,238 @@
+//problem 1
+
+#include <iostream> 
+using namespace std;
+
+int maxProfit (int *list ,int size){
+    int netProfit = 0;
+
+    for(int i = 1; i < size; i++){
+        if(list[i] > list[i - 1]){
+            netProfit += list[i] - list[i-1];
+        }
+         
+    }
+    return netProfit;
+   
+}
+
+int main(){
+    int size;
+
+    cout << "enter the size of prices array ";
+    cin >> size;
+    int * prices = new int[size];
+
+    cout << "enter the prices: ";
+        for(int i = 0; i < size; i++){
+            cin >> prices[i];
+        }
+    cout << "the max profit that can be made is " << maxProfit(prices,size) << endl;
+
+} 
+
+problem 2 
+
+#include <iostream> 
+using namespace std; 
+
+class FuelGauge{
+public:
+    FuelGauge(){
+       this-> gallons = 0;
+    }
+    FuelGauge(int gallons){
+        if(gallons <= 15){
+       this-> gallons = gallons;
+        }
+        else{
+            gallons = 15;
+        }
+    }
+
+    int getGallons(){
+        return this->gallons;
+    }
+
+    void incrementGallons(){
+        if(gallons < 15){
+            gallons++;
+        }
+        else{
+            cout << "FUEL OVERFLOWINGG!! \n";
+            }
+    }
+
+    void decrease(){
+        if(gallons > 0){
+            gallons--;
+        }
+        else{
+            cout << "OUT OF GAS \n";
+            }
+    }
+    
+private:
+int gallons;
+};
+
+class Odometer{
+public:
+    Odometer(int g, FuelGauge *fp){
+        mileage = g;
+        FuelGauge = fp;
+        setPoint = g;
+
+    }
+    int getMile(){
+        return mileage;
+    }
+    void incrementMiles(){
+        if(mileage < 999999){
+            mileage++;
+        }
+        else{
+            mileage = 0;
+        }
+    // if we haved burned a gallon of gas. this happens every 24 miles. 
+    //if setPoint is greater than miliage, then the odemter has rolled over.
+    if(setPoint > mileage){
+        int flaseMilage = mileage + 1000000;
+        if((flaseMilage - setPoint)>= 24){
+            FuelGauge->decrease();
+        setPoint = mileage;
+        }
+    }
+    else{
+        if((mileage - setPoint) >= 24){
+            FuelGauge->decrease();
+            setPoint = mileage;
+        }
+    }
+}
+
+private:
+int max = 999999;
+int mileage;
+int setPoint;
+FuelGauge* FuelGauge;
+};
+
+int main(){
+    //create the object to work with the fuelguage object
+    FuelGauge fuel;
+    Odometer Odometer(0, &fuel);
+
+    for (int i= 0; i < 15; i++){
+        fuel.incrementGallons();
+    }
+
+    //drive the car until it runs out of gas
+
+    while(fuel.getGallons() > 0){
+        //drive a mile
+        Odometer.incrementMiles();
+
+        cout << "Mileage: " << Odometer.getMile() << endl;
+
+        cout <<" fuel level: " << fuel.getGallons() <<endl;
+        cout<< "---------------" << endl;
+
+    }
+
+}
+
+problem 3 
+
+#include <iostream>
+using namespace std;
+
+template<typename T>
+int maxCommonElement(T list1[], int Size1, T list2[], int Size2){
+    int i = 0;
+    int j = 0;
+    int maxCommon = 0;
+    while(i < Size1 && j < Size2){
+        if(list1[i] == list2[j]){
+            maxCommon++;
+            i++;
+            j++;
+        }
+        else if(list1[i] < list2[j]){
+            i++;
+        }
+        else{
+            j++;
+        }
+    }
+    return maxCommon;
+}
+
+int main(){
+    const int SIZE = 5;
+
+    int list1[SIZE] = {1, 2, 3, 4, 5};
+    int list2[SIZE] = {4, 5, 6, 7, 8};
+
+    int result = maxCommonElement(list1, SIZE, list2, SIZE);
+    cout << "The number of common elements between list1 and list2 is: " << result << endl;
+
+    char list3[SIZE] = {'a', 'b', 'c', 'd', 'e'};
+    char list4[SIZE] = {'e', 'f', 'g', 'h', 'i'};
+
+    int result1 = maxCommonElement(list3, SIZE, list4, SIZE);
+    cout << "The number of common elements between list3 and list4 is: " << result1 << endl;
+
+    return 0;
+}
+
+problem 4 
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+template<typename T>
+vector<T> mergedSortedVectors(const vector<T>& v1, const vector<T>& v2) {
+
+    vector<T> mergedVector;
+    int size1 = v1.size();
+    int size2 = v2.size();
+
+    int i = 0, j = 0;
+    while (i < size1 && j < size2) {
+        if (v1[i] < v2[j]) {
+            mergedVector.push_back(v1[i]);
+            i++;
+        } else {
+            mergedVector.push_back(v2[j]);
+            j++;
+        }
+    }
+    while (i < size1) {
+        mergedVector.push_back(v1[i]);
+        i++;
+    }
+    while (j < size2) {
+        mergedVector.push_back(v2[j]);
+        j++;
+    }
+    return mergedVector;
+}
+
+int main() {
+
+    vector<double> v1 = {2.3, 4.5, 7.1, 8.3, 9.8};
+    vector<double> v2 = {3.6, 5.9, 6.2, 8.6, 9.9};
+    vector<double> mergedVector = mergedSortedVectors(v1, v2);
+
+    cout << "The elements in the merged sorted vector are: " << endl;
+
+    for (double ele : mergedVector) {
+        cout << ele << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
+

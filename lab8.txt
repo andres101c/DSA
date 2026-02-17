@@ -1,0 +1,117 @@
+problem 1 
+template <class elemType>
+void bSearchTreeType<elemType>::swapSubtrees(){
+  // call the helper function 
+  swapSubtreesOfNodes(this->root);
+}
+template <class elemType>
+void bSearchTreeType<elemType>::swapSubtreesOfNodes(nodeType<elemType>*p){
+  nodeType<elemType>* temp;
+  if(p != nullptr){
+    temp = p->lLink;
+    p->lLink = p->rLink;
+    p->lLink = temp;
+    swapSubtreesOfNodes(p->lLink);
+    swapSubtreesOfNodes(p->rLink);
+  }
+}
+ //Data: 65 55 22 44 61 19 90 10 78 52 -999
+ 
+#include <iostream>
+#include "binarySearchTree.h"
+ 
+using namespace std; 
+
+int main()
+{
+	bSearchTreeType<int>  treeRoot;
+	
+	int num;
+     
+	cout << "Enter integers ending with -999" << endl;
+	cin >> num;
+
+	while (num != -999)
+	{
+		treeRoot.insert(num);
+		cin >> num;
+	}
+    cout << "before swap" ; 
+    cout << endl;
+
+	cout << endl << "Tree nodes in inorder: ";
+	treeRoot.inorderTraversal();
+
+	cout << endl << "Tree nodes in preorder: ";
+	treeRoot.preorderTraversal();
+
+	cout << endl << "Tree nodes in postorder: ";
+	treeRoot.postorderTraversal();
+	cout << endl;
+
+    treeRoot.swapSubtrees();
+
+    cout << "After swap" ; 
+    cout << endl;
+
+	cout << endl << "Tree nodes in inorder: ";
+	treeRoot.inorderTraversal();
+
+	cout << endl << "Tree nodes in preorder: ";
+	treeRoot.preorderTraversal();
+
+	cout << endl << "Tree nodes in postorder: ";
+	treeRoot.postorderTraversal();
+	cout << endl;
+
+
+
+	return 0;
+}
+
+problem 2
+
+template <class elemType>
+int bSearchTreeType<elemType>::singleParent() {
+    return singleP(this->root);
+}
+
+template <class elemType>
+int bSearchTreeType<elemType>::singleP(nodeType<elemType>* p) {
+    if (p == nullptr) {
+        return 0;
+    } else if (p->lLink == nullptr && p->rLink != nullptr) {
+        return 1 + singleP(p->rLink);
+    } else if (p->lLink != nullptr && p->rLink == nullptr) {
+        return 1 + singleP(p->lLink);
+    } else {
+        return singleP(p->lLink) + singleP(p->rLink);
+    }
+}
+
+//Data: 65 55 22 44 61 19 90 10 78 52 -999
+ 
+#include <iostream>
+#include "binarySearchTree.h"
+ 
+using namespace std; 
+
+int main()
+{
+	bSearchTreeType<int>  treeRoot;
+	
+	int num;
+     
+	cout << "Enter integers ending with -999" << endl;
+	cin >> num;
+
+	while (num != -999)
+	{
+		treeRoot.insert(num);
+		cin >> num;
+	}
+     cout << "The number of the single parent node in the tree is " << treeRoot.singleParent() << endl;
+
+
+	return 0;
+}

@@ -1,0 +1,144 @@
+// Andres Ibanez
+
+#include <iostream>
+#include <vector>
+#include <stack>
+using namespace std;
+
+vector<int>dailyTemp(const vector<int>& temp){
+    int n = temp.size();
+    vector<int>answers(n,0); // set all values o f the elemetns in the answer to 0
+
+    stack<int> s;// this will store the indices of the temp array
+    for(int i = 0; i < n; i++){
+        // if the current tem is higher that the current temp stored in the stack
+        while(!s.empty() && temp[i] > temp[s.top()]){
+            int prevIndex = s.top();
+            s.pop();
+            answers[prevIndex] = i - prevIndex;
+        }
+        s.push(i);
+        }
+    return answers;
+}
+
+int main(){
+
+    vector<int> vect1 = {73,74,75,71,69,72,76,73};
+    vector<int> result = dailyTemp(vect1);
+
+    for (int days: result){
+        cout << days << " ";
+    }
+    cout << endl;
+
+     vector<int> vect2 = {30,40,50,60};
+    vector<int> result2 = dailyTemp(vect2);
+
+    for (int days: result2){
+        cout << days << " ";
+    }
+    cout << endl;
+
+     vector<int> vect3 = {30,60,90};
+    vector<int> result3 = dailyTemp(vect3);
+
+    for (int days: result3){
+        cout << days << " ";
+    }
+    cout << endl;
+}
+
+#include <iostream>
+#include<list>
+
+using namespace std;
+
+template<typename ContainerType, typename ElementType >
+int find(const ContainerType& container, const ElementType& value){
+
+        typename ContainerType::const_iterator p1 = container.begin();
+        typename ContainerType::const_iterator p2 = container.end();
+        int pos = 0;
+
+        // Iterate over the list
+        for (p1 ; p1 != p2; p1++) {
+            if (*p1 == value) {
+                return pos;
+            }
+            pos++;
+        }
+
+       
+        return -1;
+    }
+
+int main()
+{
+    list<int> list = { 1, 3, 5, 7, 9, 11 };
+
+    int key = 7;
+
+    int pos = find(list, key);
+
+    if (pos == -1) {
+        cout << "The value " << key << " is not exists in the container " << endl;
+    }
+    else {
+        cout << "The value " << key << " found at index " << pos << endl;
+    }
+    
+       return 0;
+}
+
+#include <iostream>
+#include <algorithm> // there a reverse function in this header i saw the doc
+#include <deque>
+#include <list>
+#include <vector>
+using namespace std;
+
+template<typename ElementType, typename ContainerType>
+void reverse(ContainerType& container){
+    reverse(container.begin(), container.end());
+    for(int i:container){
+        cout << i << endl;
+    }
+}
+
+int main(){
+   
+    vector<int> vector = {1,2,3,4,5};
+    list<int>list = {6,7,8,9,10};
+    deque<int>deque = {11,12,13,14,15};
+   
+    cout << "before reverse vector: " << endl;
+    for(int i: vector){
+        cout << i << endl;
+    }
+   
+    cout << "After reverse vector: " << endl;
+    reverse<int>(vector);
+   
+     cout << "before reverse list: " << endl;
+    for(int i: list){
+        cout << i << endl;
+    }
+   
+    cout << "After reverse list: " << endl;
+    reverse<int>(list);
+   
+   
+    cout << "before reverse Deque: " << endl;
+    for(int i: deque){
+        cout << i << endl;
+    }
+   
+    cout << "After reverse Deque: " << endl;
+    reverse<int>(deque);
+   
+   
+   
+
+    return 0;
+}

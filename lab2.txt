@@ -1,0 +1,179 @@
+Andres Ibanez 
+09/23/24
+
+problem 1
+
+template <class Type>
+  bool stackType<Type>::operator==(const stackType<Type>& otherStack) const{
+
+  if(this->maxStackSize != otherStack.maxStackSize){
+    return false;
+  }
+  else if(this==&otherStack){
+    return true;
+    // points to the same stack
+  }
+  else{
+      for(int i=0; i < stackTop;i++){
+        if(list[i]!= otherStack.list[i]){
+          return false;
+        }
+        return true;
+      }
+  }
+
+  return true;
+}
+
+//Program to test the various operations of a stack
+#include <iostream>
+#include "myStack.h"
+using namespace std;
+
+int main()
+{
+	stackType<int>stack1(50);
+	stackType<int>stack2(50);
+
+	stack1.initializeStack();
+
+	stack1.push(10);
+	stack1.push(20);
+	stack1.push(30);
+
+	stack2.initializeStack();
+
+	stack2.push(20);
+	stack2.push(30);
+	stack2.push(40);
+
+	if(stack1==stack2){
+		cout << "both stacks are the same"<< endl;
+	}
+	else{
+		cout << "the stacks are diffrent" << endl;
+	}
+
+	stack2 = stack1;
+
+	cout << "comparison after copying the data stack1 to stack2" <<endl;
+
+	if(stack1==stack2){
+		cout << "both stacks are the same"<< endl;
+	}
+	else{
+		cout << "the stacks are diffrent" << endl;
+	}
+
+			
+}
+
+problem 2
+
+#include <iostream>
+#include "myStack.h"
+using namespace std;
+
+int main(){
+    char ch;
+    char stackCh;
+    stackType<char>stack(50);
+    stack.initializeStack();
+
+    cout << "enter the arithmetic expression ending with ;" << endl;
+
+    cin.get(ch);
+    while(ch != ';'){
+        cout << ch;
+            switch (ch){
+        
+            case '[':
+            case '{':
+            case '(':
+            if(!stack.isFullStack()){
+                stack.push(ch);
+            }
+            else{
+                cout << "stack overflow. program terminated" << endl;
+                return 1;
+            }
+            break;
+        case ']':
+        case '}':
+        case ')':
+            }
+            if(!stack.isEmptyStack()){
+                stackCh = stack.top();
+                stack.pop();
+                if(!((ch == ')' && stackCh == '(')||
+                (ch == '}' && stackCh == '{') || 
+                (ch == ']' && stackCh == '['))){
+
+                 cout << endl << "expression does not have matching group symbols" << endl;
+                 return 1;
+                }
+            }
+            cin.get(ch);
+}
+if(stack.isEmptyStack()){
+    cout << "expression does not have matching group symbols" << endl;
+}
+else{
+    cout << "it does not have matching group symbols" << endl;
+}
+return 0;
+}
+
+problem 3
+header file 
+#ifndef H_infixToPostfix
+#define H_infixToPostfix 
+
+#include <string>
+
+using namespace std;
+
+class infixToPostfix{
+    public:
+
+    string getInfx();
+    string getPfx();
+    void convertToPostfix();
+    bool precedence(char , char );
+    void getInfix(string );
+    void showInfix();
+    void showPostfix();
+    infixToPostfix(string = "");
+
+    private:
+    string infx;
+    string pfx;
+
+};
+
+#endif
+
+#include <iostream>
+#include "myStack.h"
+#include "infixToPostfix.h"
+#include <string>
+
+using namespace std;
+
+int main(){
+    infixToPostfix InfixExp;
+    string infix;
+
+    cout << " enter the infix expression by a semicolon: ";
+    getline(cin,infix);
+    InfixExp.getInfix(infix);
+    InfixExp.showInfix();
+    InfixExp.showPostfix();
+
+    cout << endl;
+
+
+
+}
+    
+

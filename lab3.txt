@@ -1,0 +1,253 @@
+// Andres Ibanez
+
+problem 1. 
+template<class Type>
+void queueType<Type>::moveNthFront(int n) {
+    if (n < 1 || n > count) { 
+        cout << "The value is out of range." << endl;
+        return;
+    }
+    if (isEmptyQueue()) {
+        cout << "The queue is empty." << endl;
+        return;
+    }
+
+    
+    int ind = (queueFront + n - 1) % maxQueueSize;
+    Type temp = list[ind]; 
+
+   
+    if (queueFront <= ind) {
+        for (int j = ind; j > queueFront; j--) {
+            list[j] = list[j - 1];
+        }
+    } else {
+        
+        for (int j = ind; j != queueRear; j = (j + 1) % maxQueueSize) {
+            list[j] = list[(j + 1) % maxQueueSize];
+        }
+    }
+
+
+    list[queueFront] = temp;
+}
+#include <iostream>
+#include "queueAsArray.h"
+
+using namespace std;
+
+int main(){
+    queueType<int>Myqueue(10);
+    Myqueue.addQueue(10);
+    Myqueue.addQueue(20);
+    Myqueue.addQueue(30);
+    Myqueue.addQueue(40);
+
+
+    cout << "Enter the postition of the element to be moved to the front of the queue: ";
+
+    int pos;
+    cin >> pos;
+
+    Myqueue.moveNthFront(pos);
+
+    cout << "queue after the move" << endl;
+
+    while(!Myqueue.isEmptyQueue()){
+        cout << Myqueue.front();
+        Myqueue.deleteQueue();
+    }
+    cout << endl;
+}
+
+problem 2.
+
+#include <iostream>
+#include "queueAsArray.h"
+#include "myStack.h"
+#include "stackADT.h"
+#include "queueADT.h"
+
+using namespace std;
+
+int main(){
+
+    stackType<char>stack1(50);
+    queueType<char>queue1(50);
+
+    string line;
+    int len;
+    bool found = true;
+
+    cout << "enter a string text :";
+    getline(cin,line);
+
+    int i =0;
+    while(i < len){
+        char ch = line[i];
+        stack1.push(tolower(ch));
+        queue1.addQueue(tolower(ch));
+        i++;
+
+    }
+
+    while(!stack1.isEmptyStack()){
+        if(stack1.top() !=queue1.front()){
+            found = false;
+            break;
+        }
+        stack1.pop();
+        queue1.deleteQueue();
+    }
+    if(found){
+        cout << "The line of the text is a Palindrome";
+    }
+    else{
+        cout << "The string is not a Palindrome";
+    }
+
+}
+
+problem 3.
+
+#include <iostream>
+#include <string>
+#include "queueAsArray.h" 
+
+// Andres Ibanez
+
+using namespace std;
+
+class Inventory {
+public:
+    Inventory(){
+        serialNum = 0;
+        manufactDate = "";
+        lotNum = 0;  
+    } 
+
+    Inventory(int serialNum, string manufactDate, int lotNum){
+        this->serialNum = serialNum;
+        this->manufactDate = manufactDate;
+        this->lotNum = lotNum;
+    }
+
+   
+    void setSerialNum(int serialNum) {
+        this->serialNum = serialNum;
+    }
+
+    void setManufactDate(string manufactDate) {
+        this->manufactDate = manufactDate;
+    }
+
+    void setLotNum(int lotNum) {
+        this->lotNum = lotNum;
+    }
+
+    
+    int getSerialNum() const {
+        return this->serialNum;
+    }
+
+    string getManufactDate() const {
+        return this->manufactDate;
+    }
+
+    int getLotNum() const {
+        return this->lotNum;
+    }
+
+   
+    void display() const {
+        cout << "Serial Number: " << this->serialNum << endl;
+        cout << "Manufacture Date: " << this->manufactDate << endl;
+        cout << "Lot Number: " << this->lotNum << endl;
+    }
+
+    
+    Inventory& operator=(const Inventory& other) {
+        if (this != &other) {
+            this->serialNum = other.serialNum;
+            this->manufactDate = other.manufactDate;
+            this->lotNum = other.lotNum;
+        }
+        return *this;
+    }
+
+private:
+    int serialNum;
+    string manufactDate;
+    int lotNum;
+
+};
+
+int main() {
+    queueType<Inventory> inventoryQueue(10);  
+    char choice;
+
+    do {
+        cout << "\nInventory Menu:" << endl;
+        cout << "1. Add a part to inventory" << endl;
+        cout << "2. Take a part from inventory" << endl;
+        cout << "3. Quit" << endl;
+        cout << "Enter your choice (1-3): ";
+        cin >> choice;
+
+        if (choice == '1') {
+            int serialNum, lotNum;
+            string manufactDate;
+
+            cout << "Enter the serial number: ";
+            cin >> serialNum;
+            cout << "Enter the manufacture date (e.g. YYYY-MM-DD): ";
+            cin >> manufactDate;
+            cout << "Enter the lot number: ";
+            cin >> lotNum;
+
+            Inventory newPart(serialNum, manufactDate, lotNum);
+            inventoryQueue.addQueue(newPart); 
+
+            cout << "Part added to inventory." << endl;
+
+        } else if (choice == '2') {
+            if (!inventoryQueue.isEmptyQueue()) {
+                Inventory part = inventoryQueue.front(); 
+                inventoryQueue.deleteQueue(); 
+
+                cout << "Removed part details:" << endl;
+                cout << endl;
+                part.display();
+
+            } else {
+                cout << endl;
+                cout << "Inventory is empty!" << endl;
+            }
+
+        } else if (choice != '3') {
+            cout << "Invalid choice. Please try again." << endl;
+        }
+
+    } while (choice != '3');
+        cout << endl;
+        cout << "Remaining parts in inventory:" << endl;
+        if (!inventoryQueue.isEmptyQueue()) {
+            while (!inventoryQueue.isEmptyQueue()) {
+                Inventory part = inventoryQueue.front(); 
+                inventoryQueue.deleteQueue(); 
+                cout << endl;
+                part.display();
+                cout << endl;
+            }
+        } else {
+            cout << "No remaining parts in the inventory." << endl;
+        }
+
+        cout << "Exiting program." << endl;
+
+        return 0;
+}
+
+
+
+

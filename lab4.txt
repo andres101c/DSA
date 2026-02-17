@@ -1,0 +1,141 @@
+Didint see some mains so i made my own !
+
+lab 1. template <class T>
+   void LinkedList<T>::insertNode(T newValue, int pos){
+      ListNode *newNode = new ListNode;
+      // set the value of the new node
+      newNode->value =newValue;
+      //update the next pointer
+      newNode->next = nullptr;
+
+      if(head == nullptr){
+         head = newNode;
+         return; 
+      }
+      if(pos == 0){
+         newNode->next = head;
+         head = newNode;
+         return;
+      }
+      ListNode* p = head;
+      int NumberToSkip = 0;
+
+      while(NumberToSkip <= pos){
+         if(p->next== nullptr || NumberToSkip == pos){
+            listNode *tempPtr = p->next;
+            p->next =newNode;
+            newNode->next = tempPtr;
+            return;
+         }
+         p = p->next;
+      }
+
+}
+
+int main() {
+    LinkedList<int> myList;
+
+    myList.insertNode(10, 0); // Insert at position 0
+    myList.insertNode(20, 1); // Insert at position 1
+    myList.insertNode(30, 1); // Insert at position 1 (middle)
+    myList.insertNode(40, 0); // Insert at position 0 (head)
+
+    cout << "List after insertions: ";
+    myList.display();
+
+    return 0;
+}
+
+#endif
+
+lab2. 
+template <class T>
+void LinkedList<T>::removeByPos(int pos) {
+    if (!head) return;
+
+    ListNode<T> *nodePtr = head;
+    ListNode<T> *previousNode = nullptr;
+
+    if (pos == 0) {
+        head = head->next;
+        delete nodePtr;
+        return;
+    }
+
+    for (int i = 0; i < pos && nodePtr; i++) {
+        previousNode = nodePtr;
+        nodePtr = nodePtr->next;
+    }
+
+    if (nodePtr) {
+        previousNode->next = nodePtr->next;
+        delete nodePtr;
+    }
+}
+
+int main() {
+    LinkedList<int> myList;
+
+    // Adding nodes to the list
+    myList.insertNode(10, 0);
+    myList.insertNode(20, 1);
+    myList.insertNode(30, 2);
+    myList.insertNode(40, 3);
+
+    cout << "List before removal: ";
+    myList.display();
+
+    // Remove a node at position 1
+    myList.removeByPos(1);
+    cout << "List after removing position 1: ";
+    myList.display();
+
+    // Remove a node at position 0 (head)
+    myList.removeByPos(0);
+    cout << "List after removing position 0: ";
+    myList.display();
+
+    return 0;
+}
+lab3.
+template <class T>
+int LinkedList<T>::search(T value) {
+    int count = 0;
+    ListNode<T> *nodePtr = head;
+
+    while (nodePtr) {
+        if (nodePtr->value == value) {
+            return count;  // Return the position if found
+        } else {
+            nodePtr = nodePtr->next;
+            count++;
+        }
+    }
+    return -1;  // Return -1 if the value is not found
+}
+nt main()
+{
+// Define a NumberList object.
+LinkedList<int>list;
+int pos;
+
+// Append some values to the list.
+list.appendNode(10);
+list.appendNode(20);
+list.appendNode(30);
+list.appendNode(40);
+
+cout << "Here are the intial values":\n;
+list.displayList();
+cout << endl;
+cout << endl;
+
+int value;
+cout << "Enter the node value that you are looking for";
+cin >> value;
+
+
+cout << "the node" << value << "is located at position" << list.search(value) << endl;
+
+return 0;
+}
